@@ -3,7 +3,7 @@
 Üniversite öğrencilerinin staj yapmak istedikleri şirketleri tek bir yerden
 inceleyebilmesi için hazırladığım bir web sitesi.
 
-🔗 **Canlı site:** https://kullaniciadiniz.github.io/staj-rehberi/
+🔗 **Canlı site:** https://koraynmn.github.io/staj-rehberi/
 
 ## Neden yaptım?
 Zorunlu veya gönüllü staj arayan öğrenciler, şirketlerin staj imkânlarını
