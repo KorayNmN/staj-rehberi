@@ -17,9 +17,10 @@
 
   <div class="arama">
     <input type="text" id="aramaKutusu" placeholder="🔍 Şirket, şehir veya sektör ara...">
-    <select id="bolumSecimi">
-      <option value="">Bölümünü seç (tümü)</option>
-    </select>
+        <div class="bolum-arama">
+      <input type="text" id="bolumKutusu" placeholder="🎓 Bölümünü yaz... (örn. Maliye)" autocomplete="off">
+      <ul id="bolumOnerileri" class="oneriler"></ul>
+    </div>
   </div>
 
   <p class="sonuc-sayisi" id="sonucSayisi"></p>

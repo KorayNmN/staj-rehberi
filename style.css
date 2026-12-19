@@ -160,9 +160,6 @@ header p {
 }
 
 
-
-
-
 /* Bölüm etiketleri */
 .bolum-etiketleri {
   display: flex;
@@ -207,4 +204,60 @@ header p {
   color: var(--soluk-yazi);
   padding: 40px;
   font-size: 1.1rem;
+}
+/* Yazarak bölüm arama */
+.bolum-arama {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.bolum-arama input {
+  width: 100%;
+}
+
+.oneriler {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background-color: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.oneriler.acik {
+  display: block;
+}
+
+.oneriler li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.oneriler li:hover {
+  background-color: #eef2ff;
+  color: #4338ca;
+}
+
+.oneriler .oneri-yok {
+  color: var(--soluk-yazi);
+  cursor: default;
+}
+
+.oneriler .oneri-yok:hover {
+  background-color: transparent;
+  color: var(--soluk-yazi);
+}
+.oneriler li.aktif {
+  background-color: #eef2ff;
+  color: #4338ca;
 }
