@@ -1,0 +1,58 @@
+const bolumler = [
+  // Mühendislik
+  "Bilgisayar Mühendisliği",
+  "Yazılım Mühendisliği",
+  "Elektrik-Elektronik Mühendisliği",
+  "Elektronik ve Haberleşme Mühendisliği",
+  "Makine Mühendisliği",
+  "Endüstri Mühendisliği",
+  "İnşaat Mühendisliği",
+  "Kimya Mühendisliği",
+  "Mekatronik Mühendisliği",
+  "Biyomedikal Mühendisliği",
+  "Havacılık ve Uzay Mühendisliği",
+  "Metalurji ve Malzeme Mühendisliği",
+  "Gıda Mühendisliği",
+  "Çevre Mühendisliği",
+  "Harita Mühendisliği",
+  "Jeoloji Mühendisliği",
+  "Maden Mühendisliği",
+  "Enerji Sistemleri Mühendisliği",
+  "Tekstil Mühendisliği",
+  "Otomotiv Mühendisliği",
+
+  // İktisadi ve İdari Bilimler
+  "İşletme",
+  "İktisat",
+  "Ekonometri",
+  "Maliye",
+  "Bankacılık ve Finans",
+  "Muhasebe ve Finans Yönetimi",
+  "Uluslararası Ticaret",
+  "Uluslararası İlişkiler",
+  "Siyaset Bilimi ve Kamu Yönetimi",
+  "Yönetim Bilişim Sistemleri",
+  "İnsan Kaynakları Yönetimi",
+  "Lojistik Yönetimi",
+  "Turizm İşletmeciliği",
+
+  // Fen
+  "Matematik",
+  "İstatistik",
+  "Fizik",
+  "Kimya",
+  "Biyoloji",
+  "Moleküler Biyoloji ve Genetik",
+
+  // Diğer
+  "Hukuk",
+  "Psikoloji",
+  "Sosyoloji",
+  "Mimarlık",
+  "İç Mimarlık",
+  "Endüstriyel Tasarım",
+  "Grafik Tasarım",
+  "Halkla İlişkiler ve Reklamcılık",
+  "Gazetecilik",
+  "Mütercim-Tercümanlık"
+];

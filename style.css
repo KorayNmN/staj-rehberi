@@ -1,54 +1,210 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f6fb;
-  margin: 0;
-  color: #222;
+:root {
+  --ana-renk: #4f46e5;
+  --ana-renk-koyu: #3730a3;
+  --arka-plan: #f5f7ff;
+  --yazi: #1e1b4b;
+  --soluk-yazi: #64748b;
 }
 
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--arka-plan);
+  margin: 0;
+  color: var(--yazi);
+}
+
+/* Başlık */
 header {
-  background-color: #1e3a8a;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
   color: white;
   text-align: center;
-  padding: 40px 20px;
+  padding: 60px 20px 80px;
 }
 
+header h1 {
+  margin: 0 0 10px;
+  font-size: 2.6rem;
+}
+
+header p {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Arama alanı */
+.arama {
+  max-width: 1100px;
+  margin: -32px auto 0;
+  padding: 0 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.arama input,
+.arama select {
+  flex: 1;
+  min-width: 240px;
+  padding: 16px 20px;
+  font-size: 16px;
+  font-family: inherit;
+  border: none;
+  border-radius: 14px;
+  background-color: white;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.15);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.arama input:focus,
+.arama select:focus {
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.4);
+}
+
+/* Sonuç sayısı */
+.sonuc-sayisi {
+  max-width: 1100px;
+  margin: 24px auto 0;
+  padding: 0 30px;
+  color: var(--soluk-yazi);
+}
+
+/* Kartlar */
 .kartlar {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 20px;
-  padding: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 22px;
+  padding: 16px 30px 50px;
   max-width: 1100px;
   margin: 0 auto;
 }
 
 .kart {
   background-color: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kart:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.18);
+}
+
+.kart-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
 }
 
 .kart h2 {
-  margin-top: 0;
-  color: #1e3a8a;
+  margin: 0;
+  font-size: 1.35rem;
 }
 
-.kart a {
-  color: #2563eb;
-  text-decoration: none;
-  font-weight: bold;
-}
-.arama {
-  max-width: 1100px;
-  margin: 30px auto 0;
-  padding: 0 30px;  
+.etiket {
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 
-.arama input {
-  width: 100%;
-  padding: 14px 18px;
-  font-size: 16px;
-  border: 1px solid #cbd5e1;
+/* Bilgi satırları */
+.bilgiler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bilgiler li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: #f8fafc;
   border-radius: 10px;
-  box-sizing: border-box;
+  padding: 9px 12px;
+  font-size: 14px;
+}
+
+.bilgi-adi {
+  color: var(--soluk-yazi);
+}
+
+.bilgi-degeri {
+  font-weight: 600;
+  text-align: right;
+}
+
+.bilinmiyor {
+  color: #94a3b8;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.bolum-basligi {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--soluk-yazi);
+}
+
+
+
+
+
+/* Bölüm etiketleri */
+.bolum-etiketleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bolum {
+  background-color: #eef2ff;
+  color: #4338ca;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bolum.secili {
+  background-color: var(--ana-renk);
+  color: white;
+}
+
+/* Buton */
+.buton {
+  margin-top: auto;
+  text-align: center;
+  background-color: var(--ana-renk);
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.buton:hover {
+  background-color: var(--ana-renk-koyu);
+}
+
+/* Sonuç bulunamadı mesajı */
+.bos-mesaj {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--soluk-yazi);
+  padding: 40px;
+  font-size: 1.1rem;
 }

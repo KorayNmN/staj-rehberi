@@ -3,32 +3,38 @@ const sirketler = [
     ad: "ASELSAN",
     sehir: "Ankara",
     sektor: "Savunma",
-    zorunluStaj: "?",
-    ucretli: "?",
-    site: "https://www.aselsan.com"
+    zorunluStaj: "Var",
+    ucretli: "Evet",
+    site: "https://www.aselsan.com",
+    bolumler: ["Bilgisayar Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği", "Endüstri Mühendisliği"]
   },
   {
     ad: "Microsoft",
     sehir: "İstanbul",
     sektor: "Teknoloji",
-    zorunluStaj: "?",
-    ucretli: "?",
-    site: "https://www.microsoft.com"
+    zorunluStaj: "Var",
+    ucretli: "Evet",
+    site: "https://www.microsoft.com",
+    bolumler: ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "İşletme"]
+
   },
   {
     ad: "Siemens",
     sehir: "İstanbul",
     sektor: "Mühendislik",
-    zorunluStaj: "?",
-    ucretli: "?",
-    site: "https://www.siemens.com"
+    zorunluStaj: "Var",
+    ucretli: "Evet",
+    site: "https://www.siemens.com",
+    bolumler: ["Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği", "Endüstri Mühendisliği", "Bilgisayar Mühendisliği"]
   },
   {
     ad:"ING",
    sehir:"İstanbul",
    sektor:"Bankacılık",
-   zorunluStaj: "?",
-   ucretli: "?",
-   site:"https://www.ing.com"
+   zorunluStaj: "Var",
+   ucretli: "Evet",
+   site:"https://www.ing.com",
+   bolumler: ["İşletme", "İktisat", "Bankacılık ve Finans", "Bilgisayar Mühendisliği"]
   }
+  
 ];

@@ -4,20 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staj Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Staj Rehberi</h1>
-    <p>Üniversite öğrencileri için şirketlerin staj imkânları ve deneyimler.</p>
+    <h1>🎓 Staj Rehberi</h1>
+    <p>Bölümünü seç, staj yapabileceğin şirketleri keşfet.</p>
   </header>
 
   <div class="arama">
-    <input type="text" id="aramaKutusu" placeholder="Şirket, şehir veya sektör ara...">
+    <input type="text" id="aramaKutusu" placeholder="🔍 Şirket, şehir veya sektör ara...">
+    <select id="bolumSecimi">
+      <option value="">Bölümünü seç (tümü)</option>
+    </select>
   </div>
+
+  <p class="sonuc-sayisi" id="sonucSayisi"></p>
 
   <main class="kartlar" id="kartAlani"></main>
 
+  <script src="bolumler.js"></script>
   <script src="sirketler.js"></script>
   <script src="script.js"></script>
 </body>
