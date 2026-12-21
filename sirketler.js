@@ -7,6 +7,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.aselsan.com",
+    stajSayfasi: "https://www.aselsan.com/tr/ayetenekyazstaji",
     bolumler: ["Bilgisayar Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Elektronik ve Haberleşme Mühendisliği", "Makine Mühendisliği", "Endüstri Mühendisliği"]
   },
   {
@@ -16,6 +17,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.tusas.com",
+    stajSayfasi: "https://kariyer.tusas.com/sky",
     bolumler: ["Havacılık ve Uzay Mühendisliği", "Makine Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Bilgisayar Mühendisliği", "Metalurji ve Malzeme Mühendisliği", "Endüstri Mühendisliği"]
   },
   {
@@ -25,6 +27,7 @@ const sirketler = [
     zorunluStaj: "?",
     ucretli: "?",
     site: "https://www.roketsan.com.tr",
+    stajSayfasi: "https://roketsan.com.tr/human-resources",
     bolumler: ["Makine Mühendisliği", "Kimya Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Bilgisayar Mühendisliği", "Havacılık ve Uzay Mühendisliği", "Metalurji ve Malzeme Mühendisliği"]
   },
   {
@@ -43,6 +46,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.baykartech.com",
+    stajSayfasi: "https://kariyer.baykartech.com/en/internship",
     bolumler: ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği", "Havacılık ve Uzay Mühendisliği", "Mekatronik Mühendisliği"]
   },
 
@@ -54,6 +58,7 @@ const sirketler = [
     zorunluStaj: "?",
     ucretli: "?",
     site: "https://www.microsoft.com/tr-tr",
+    stajSayfasi: "https://careers.microsoft.com/v2/global/en/universityinternship",
     bolumler: ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Yönetim Bilişim Sistemleri", "İşletme"]
   },
   {
@@ -72,6 +77,7 @@ const sirketler = [
     zorunluStaj: "?",
     ucretli: "?",
     site: "https://www.trendyol.com",
+    stajSayfasi: "https://jobs.lever.co/trendyol",
     bolumler: ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Endüstri Mühendisliği", "İstatistik", "İşletme", "Lojistik Yönetimi"]
   },
 
@@ -92,6 +98,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.turkcell.com.tr",
+    stajSayfasi: "https://www.turkcell.com.tr/hakkimizda/insankaynaklari/turkcell-gncytnk-programi/detay",
     bolumler: ["Bilgisayar Mühendisliği", "Yazılım Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Endüstri Mühendisliği", "İstatistik", "İşletme"]
   },
 
@@ -103,6 +110,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.siemens.com",
+    stajSayfasi: "https://www.siemens.com/en-gb/company/jobs/growth-careers/internships-turkey/",
     bolumler: ["Elektrik-Elektronik Mühendisliği", "Makine Mühendisliği", "Endüstri Mühendisliği", "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği"]
   },
   {
@@ -112,6 +120,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.arcelik.com.tr",
+    stajSayfasi: "https://www.arcelikglobal.com/en/company/human-resources/fresh-start/",
     bolumler: ["Makine Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Endüstri Mühendisliği", "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği", "İşletme"]
   },
   {
@@ -132,6 +141,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.fordotosan.com.tr",
+    stajSayfasi: "https://fordotosan.com.tr/en/careers/career-opportunities/apply-for-an-internship",
     bolumler: ["Makine Mühendisliği", "Otomotiv Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Endüstri Mühendisliği", "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği"]
   },
   {
@@ -141,6 +151,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.tofas.com.tr",
+    stajSayfasi: "https://tofas.com.tr/en/Career/JoinUs/Pages/SummerInternshipProgram.aspx",
     bolumler: ["Makine Mühendisliği", "Otomotiv Mühendisliği", "Endüstri Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Metalurji ve Malzeme Mühendisliği"]
   },
 
@@ -152,6 +163,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.tupras.com.tr",
+    stajSayfasi: "https://www.tupras.com.tr/en/how-to-join-the-tupras-family",
     bolumler: ["Kimya Mühendisliği", "Makine Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Endüstri Mühendisliği", "Çevre Mühendisliği"]
   },
 
@@ -163,6 +175,7 @@ const sirketler = [
     zorunluStaj: "Evet (Take-Off 101 ile)",
     ucretli: "Evet",
     site: "https://www.turkishairlines.com",
+    stajSayfasi: "https://kariyer.thy.com",
     bolumler: ["Havacılık ve Uzay Mühendisliği", "Makine Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Endüstri Mühendisliği", "İşletme", "Turizm İşletmeciliği", "Lojistik Yönetimi"]
   },
 
@@ -183,6 +196,7 @@ const sirketler = [
     zorunluStaj: "?",
     ucretli: "?",
     site: "https://www.garantibbva.com.tr",
+    stajSayfasi: "https://www.garantibbva.com.tr/yetenek-ve-kultur/universite-ogrencileri",
     bolumler: ["İşletme", "İktisat", "Bankacılık ve Finans", "Bilgisayar Mühendisliği", "Endüstri Mühendisliği", "İstatistik"]
   },
   {
@@ -192,6 +206,7 @@ const sirketler = [
     zorunluStaj: "Evet",
     ucretli: "Evet",
     site: "https://www.isbank.com.tr",
+    stajSayfasi: "https://www.isbank.com.tr/kariyer",
     bolumler: ["İşletme", "İktisat", "Maliye", "Bankacılık ve Finans", "Bilgisayar Mühendisliği", "Endüstri Mühendisliği"]
   },
   {
@@ -232,6 +247,7 @@ const sirketler = [
     zorunluStaj: "?",
     ucretli: "?",
     site: "https://www.pwc.com.tr",
+    stajSayfasi: "https://www.pwc.com.tr/tr/kariyer-sayfalari/ogrenci-yeni-mezun.html",
     bolumler: ["İşletme", "İktisat", "Muhasebe ve Finans Yönetimi", "Maliye", "Hukuk", "Bilgisayar Mühendisliği", "Endüstri Mühendisliği"]
   }
 ];

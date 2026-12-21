@@ -8,42 +8,13 @@ let secilenBolum = "";
 let aktifIndex = -1;            // klavyeyle işaretlenen önerinin sırası (-1 = hiçbiri)         // şu an seçili olan bölüm ("" = hiçbiri)
 let gosterilenOneriler = [];    // listede şu an görünen öneriler
 
-// Her sektörün etiket rengi
-const sektorRenkleri = {
-  "Savunma": "#dc2626",
-  "Teknoloji": "#2563eb",
-  "Mühendislik": "#0891b2",
-  "Bankacılık": "#ea580c"
-};
 
 // Bölümleri Türkçe alfabeye göre sırala
 const siraliBolumler = bolumler.slice().sort(function (a, b) {
   return a.localeCompare(b, "tr");
 });
 
-// Yazıyı Türkçe kurallarla küçük harfe çevir
-function kucukHarf(yazi) {
-  return yazi.toLocaleLowerCase("tr");
-}
 
-// Bilgi girilmemişse "Bilgi yok" yaz
-function degerYaz(deger) {
-  if (!deger || deger === "?") {
-        return `<span class="bilinmiyor">Doğrulanmadı</span>`;
-  }
-  return deger;
-}
-// Şirketin şehir listesini al
-// (eski "sehir" yazımı kalmışsa onu da listeye çevirir)
-function sehirleriAl(sirket) {
-  if (sirket.sehirler) {
-    return sirket.sehirler;
-  }
-  if (sirket.sehir) {
-    return [sirket.sehir];
-  }
-  return [];
-}
 
 // ---------- KARTLAR ----------
 
@@ -96,8 +67,10 @@ function kartlariGoster(liste) {
           <p class="bolum-basligi">🎓 Bölümler:</p>
           <div class="bolum-etiketleri">${bolumEtiketleri}</div>
         </div>
-
-        <a class="buton" href="${sirket.site}" target="_blank">Şirketin sitesine git →</a>
+          <div class="butonlar">
+          <a class="buton" href="sirket.html?id=${slugYap(sirket.ad)}">Detaylar ve yorumlar</a>
+          <a class="buton ikincil" href="${sirket.site}" target="_blank">Site ↗</a>
+        </div>
       </div>
     `;
   });

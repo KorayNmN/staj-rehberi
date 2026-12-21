@@ -261,3 +261,97 @@ header p {
   background-color: #eef2ff;
   color: #4338ca;
 }
+/* Kart butonları */
+.butonlar {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.butonlar .buton {
+  flex: 1;
+  margin-top: 0;
+}
+
+.butonlar .buton.ikincil {
+  flex: 0 0 auto;
+  background-color: #eef2ff;
+  color: #4338ca;
+}
+
+.butonlar .buton.ikincil:hover {
+  background-color: #e0e7ff;
+}
+
+/* Detay sayfası başlığı */
+header.kucuk-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 30px;
+  text-align: left;
+}
+
+.geri-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-adi {
+  font-weight: 700;
+}
+
+/* Detay sayfası içeriği */
+.detay {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.detay-kart {
+  background-color: white;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.detay-kart h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.detay-kart h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.detay-kart .buton {
+  align-self: flex-start;
+  padding: 12px 22px;
+}
+/* Detay sayfasındaki buton grubu */
+.detay-butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detay-butonlar .buton {
+  align-self: auto;
+}
+
+.detay-butonlar .buton.ikincil {
+  background-color: #eef2ff;
+  color: #4338ca;
+}
+
+.detay-butonlar .buton.ikincil:hover {
+  background-color: #e0e7ff;
+}
