@@ -1,6 +1,7 @@
 // ---------- İKİ SAYFADA DA KULLANILAN KODLAR ----------
 
 // Her sektörün etiket rengi
+
 const sektorRenkleri = {
   "Savunma": "#dc2626",
   "Teknoloji": "#2563eb",
@@ -13,7 +14,20 @@ const sektorRenkleri = {
   "Havacılık": "#0284c7",
   "Bankacılık": "#ea580c",
   "Gıda": "#16a34a",
-  "Danışmanlık": "#be123c"
+  "Danışmanlık": "#be123c",
+  "İlaç": "#059669",
+  "Sanayi": "#57534e",
+  "Sağlık": "#e11d48",
+  "Araştırma": "#4f46e5",
+  "İnşaat": "#b45309",
+  "Mimarlık": "#a16207",
+  "Madencilik": "#78716c",
+  "Perakende": "#c026d3",
+  "Tekstil": "#9333ea",
+  "Hızlı Tüketim": "#0ea5e9",
+  "Medya": "#f43f5e",
+  "Lojistik": "#15803d",
+  "Kamu": "#1e40af"
 };
 
 // Yazıyı Türkçe kurallarla küçük harfe çevir
