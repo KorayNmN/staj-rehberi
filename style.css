@@ -355,3 +355,171 @@ header.kucuk-baslik {
 .detay-butonlar .buton.ikincil:hover {
   background-color: #e0e7ff;
 }
+/* ===== Kullanıcı alanı (sağ üst) ===== */
+header {
+  position: relative;
+}
+
+.kullanici-alani {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header.kucuk-baslik .kullanici-alani {
+  position: static; /* küçük başlıkta normal akışta dursun */
+}
+
+.kullanici-buton {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.kullanici-buton:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.selam {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ===== Giriş / kayıt sayfası ===== */
+.giris-kart {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.sekmeler {
+  display: flex;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.sekme {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soluk-yazi);
+  cursor: pointer;
+}
+
+.sekme.aktif {
+  background: white;
+  color: var(--ana-renk);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form.gizli {
+  display: none;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"] {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.form input:focus {
+  outline: 2px solid var(--ana-renk);
+  border-color: transparent;
+}
+
+.form small {
+  margin-top: -8px;
+  font-size: 13px;
+  color: var(--soluk-yazi);
+}
+
+.form label.onay {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.form .buton {
+  margin-top: 4px;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.form .buton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.mesaj {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.mesaj.hata { color: #dc2626; }
+.mesaj.basarili { color: #16a34a; }
+
+/* ===== Aydınlatma metni ===== */
+.metin-kart h2 {
+  font-size: 18px;
+  margin-top: 22px;
+}
+
+.metin-kart p,
+.metin-kart li {
+  line-height: 1.7;
+}
+
+.metin-kart ul {
+  padding-left: 20px;
+}
+
+.metin-kart .tarih {
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--soluk-yazi);
+}
+/* Arama kutuları başlığın önünde dursun */
+.arama {
+  position: relative;
+  z-index: 5;
+}

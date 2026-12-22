@@ -25,7 +25,8 @@ if (!sirket) {
   const bolumEtiketleri = (sirket.bolumler || []).map(function (bolum) {
     return `<span class="bolum">${bolum}</span>`;
   }).join("");
-    // Staj sayfası varsa iki buton, yoksa tek buton göster
+
+  // Staj sayfası varsa iki buton, yoksa tek buton göster
   let linkButonlari;
   if (sirket.stajSayfasi) {
     linkButonlari = `
@@ -65,12 +66,163 @@ if (!sirket) {
         <div class="bolum-etiketleri">${bolumEtiketleri}</div>
       </div>
 
-            ${linkButonlari}
+      ${linkButonlari}
     </div>
 
     <section class="detay-kart">
       <h2>💬 Öğrenci yorumları</h2>
-      <p class="bilinmiyor">Henüz yorum yok. Yorum yazma özelliği yakında eklenecek.</p>
+      <div id="yorumFormAlani"></div>
+      <div id="yorumListesi"><p class="yukleniyor">Yorumlar yükleniyor...</p></div>
     </section>
   `;
+}
+
+// ===================== YORUMLAR =====================
+const sirketId = sirket ? slugYap(sirket.ad) : null;
+let aktifKullanici = null; // giriş yapan kişi (yoksa null)
+
+// ---------- Form: giriş yapılmışsa yazı alanı, yapılmamışsa uyarı ----------
+function yorumFormunuGoster() {
+  const alan = document.getElementById("yorumFormAlani");
+
+  if (!aktifKullanici) {
+    alan.innerHTML = `<p class="yorum-uyari">✍️ Yorum yapmak için <a href="giris.html">giriş yap</a>.</p>`;
+    return;
+  }
+
+  alan.innerHTML = `
+    <form id="yorumFormu" class="yorum-formu">
+      <textarea id="yorumMetni" rows="4" minlength="10" maxlength="1000" required
+        placeholder="Staj deneyimini paylaş: başvuru süreci, çalışma ortamı, öğrendiklerin..."></textarea>
+      <div class="yorum-formu-alt">
+        <span id="karakterSayaci" class="karakter-sayaci">0 / 1000</span>
+        <button type="submit" class="buton">Yorum yap</button>
+      </div>
+      <p id="yorumMesaj" class="mesaj"></p>
+    </form>`;
+
+  const yorumMetni = document.getElementById("yorumMetni");
+  const karakterSayaci = document.getElementById("karakterSayaci");
+  const yorumMesaj = document.getElementById("yorumMesaj");
+  const form = document.getElementById("yorumFormu");
+
+  // Yazdıkça karakter sayacı
+  yorumMetni.addEventListener("input", function () {
+    karakterSayaci.textContent = yorumMetni.value.length + " / 1000";
+  });
+
+  // Gönder
+  form.addEventListener("submit", async function (olay) {
+    olay.preventDefault();
+    const buton = form.querySelector("button");
+    buton.disabled = true;
+
+    const { error } = await supabaseIstemci
+      .from("yorumlar")
+      .insert({ sirket_id: sirketId, metin: yorumMetni.value.trim() });
+
+    buton.disabled = false;
+
+    if (error) {
+      yorumMesaj.className = "mesaj hata";
+      if (error.code === "23505") {
+        yorumMesaj.textContent = "Bu şirkete zaten yorum yaptın. Yenisini yazmak için eskisini silebilirsin.";
+      } else if (error.code === "23514") {
+        yorumMesaj.textContent = "Yorum en az 10 karakter olmalı.";
+      } else {
+        yorumMesaj.textContent = "Yorum gönderilemedi: " + error.message;
+      }
+      return;
+    }
+
+    form.reset();
+    karakterSayaci.textContent = "0 / 1000";
+    yorumMesaj.className = "mesaj basarili";
+    yorumMesaj.textContent = "Yorumun eklendi, teşekkürler! 🎉";
+    yorumlariYukle();
+  });
+}
+
+// ---------- Yorumları veritabanından çek ve listele ----------
+async function yorumlariYukle() {
+  const liste = document.getElementById("yorumListesi");
+
+  const { data, error } = await supabaseIstemci
+    .from("yorumlar")
+    .select("id, kullanici_id, takma_ad, metin, olusturma_tarihi")
+    .eq("sirket_id", sirketId)                          // sadece bu şirketin yorumları
+    .order("olusturma_tarihi", { ascending: false });   // en yeni en üstte
+
+  liste.innerHTML = "";
+
+  if (error) {
+    liste.innerHTML = `<p class="yorum-bos">Yorumlar yüklenemedi. 😔</p>`;
+    return;
+  }
+  if (data.length === 0) {
+    liste.innerHTML = `<p class="yorum-bos">Henüz yorum yok. İlk yorumu sen yaz! ✍️</p>`;
+    return;
+  }
+
+  data.forEach(function (yorum) {
+    liste.appendChild(yorumKartiOlustur(yorum));
+  });
+}
+
+// ---------- Tek bir yorum kartı ----------
+// Kullanıcının yazdığı her şeyi textContent ile koyuyoruz (güvenlik).
+function yorumKartiOlustur(yorum) {
+  const kart = document.createElement("div");
+  kart.className = "yorum";
+
+  const ust = document.createElement("div");
+  ust.className = "yorum-ust";
+
+  const ad = document.createElement("strong");
+  ad.textContent = "👤 " + yorum.takma_ad;
+
+  const tarih = document.createElement("span");
+  tarih.className = "yorum-tarih";
+  tarih.textContent = new Date(yorum.olusturma_tarihi).toLocaleDateString("tr-TR", {
+    day: "numeric", month: "long", year: "numeric"
+  });
+
+  ust.appendChild(ad);
+  ust.appendChild(tarih);
+
+  const metin = document.createElement("p");
+  metin.className = "yorum-metni";
+  metin.textContent = yorum.metin;
+
+  kart.appendChild(ust);
+  kart.appendChild(metin);
+
+  // Yorum giriş yapan kişiye aitse "Sil" butonu göster
+  if (aktifKullanici && aktifKullanici.id === yorum.kullanici_id) {
+    const sil = document.createElement("button");
+    sil.className = "yorum-sil";
+    sil.textContent = "🗑️ Yorumumu sil";
+    sil.addEventListener("click", async function () {
+      if (!confirm("Yorumunu silmek istediğine emin misin?")) return;
+      const { error } = await supabaseIstemci.from("yorumlar").delete().eq("id", yorum.id);
+      if (error) {
+        alert("Silinemedi: " + error.message);
+        return;
+      }
+      yorumlariYukle();
+    });
+    kart.appendChild(sil);
+  }
+
+  return kart;
+}
+
+// ---------- Başlat ----------
+// Giriş/çıkış durumu değişince formu ve listeyi yeniden çiz
+if (sirket) {
+  supabaseIstemci.auth.onAuthStateChange(function (olay, oturum) {
+    aktifKullanici = oturum ? oturum.user : null;
+    yorumFormunuGoster();
+    yorumlariYukle();
+  });
 }

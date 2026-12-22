@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş yap | Staj Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kucuk-baslik">
+    <a href="index.html" class="geri-link">← Tüm şirketler</a>
+    <p class="site-adi">🎓 Staj Rehberi</p>
+  </header>
+
+  <main class="detay">
+    <div class="detay-kart giris-kart">
+
+      <!-- Sekmeler -->
+      <div class="sekmeler">
+        <button type="button" class="sekme aktif" id="girisSekmesi">Giriş yap</button>
+        <button type="button" class="sekme" id="kayitSekmesi">Kayıt ol</button>
+      </div>
+
+      <!-- Giriş formu -->
+      <form id="girisFormu" class="form">
+        <label>E-posta
+          <input type="email" id="girisEposta" required autocomplete="email">
+        </label>
+        <label>Şifre
+          <input type="password" id="girisSifre" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="buton">Giriş yap</button>
+      </form>
+
+      <!-- Kayıt formu (başta gizli) -->
+      <form id="kayitFormu" class="form gizli">
+        <label>Takma ad
+          <input type="text" id="kayitTakmaAd" required minlength="3" maxlength="20">
+        </label>
+        <small>Yorumlarında bu isim görünecek. Gerçek adını yazmak zorunda değilsin.</small>
+        <label>E-posta
+          <input type="email" id="kayitEposta" required autocomplete="email">
+        </label>
+        <label>Şifre (en az 8 karakter)
+          <input type="password" id="kayitSifre" required minlength="8" autocomplete="new-password">
+        </label>
+        <label class="onay">
+          <input type="checkbox" id="kvkkOnay" required>
+          <span><a href="aydinlatma.html" target="_blank">Aydınlatma metnini</a> okudum; verilerimin Avrupa'daki sunucularda saklanmasını kabul ediyorum.</span>
+        </label>
+        <button type="submit" class="buton">Kayıt ol</button>
+      </form>
+
+      <p id="mesaj" class="mesaj"></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-ayar.js"></script>
+  <script src="giris.js"></script>
+</body>
+</html>
