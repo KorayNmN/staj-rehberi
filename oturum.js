@@ -35,5 +35,11 @@ function kullaniciyiGoster(oturum) {
 // Supabase, oturum durumu her değiştiğinde bu fonksiyonu kendisi çağırır:
 // sayfa açılınca, giriş yapınca, çıkış yapınca...
 supabaseIstemci.auth.onAuthStateChange(function (olay, oturum) {
+  // Şifre yenileme linkiyle gelindiyse şifre sayfasına gönder
+  if (olay === "PASSWORD_RECOVERY") {
+    window.location.href = "sifre.html";
+    return;
+  }
   kullaniciyiGoster(oturum);
 });
+
