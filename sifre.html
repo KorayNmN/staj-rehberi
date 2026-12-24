@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni şifre | Staj Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kucuk-baslik">
+    <a href="index.html" class="geri-link">← Tüm şirketler</a>
+    <p class="site-adi">🎓 Staj Rehberi</p>
+  </header>
+
+  <main class="detay">
+    <div class="detay-kart giris-kart">
+      <h2>🔑 Yeni şifre belirle</h2>
+
+      <form id="sifreFormu" class="form gizli">
+        <label>Yeni şifre (en az 8 karakter)
+          <input type="password" id="yeniSifre" required minlength="8" autocomplete="new-password">
+        </label>
+        <label>Yeni şifre (tekrar)
+          <input type="password" id="yeniSifreTekrar" required minlength="8" autocomplete="new-password">
+        </label>
+        <button type="submit" class="buton">Şifreyi kaydet</button>
+      </form>
+
+      <p id="sifreMesaj" class="mesaj">Link kontrol ediliyor...</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-ayar.js"></script>
+  <script src="sifre.js"></script>
+</body>
+</html>
