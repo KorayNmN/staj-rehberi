@@ -285,7 +285,7 @@ const sirketler = [
     sehirler: ["Ankara", "Kocaeli"],
     sektor: "Araştırma",
     zorunluStaj: "Evet (Kariyer Kapısı ile)",
-    ucretli: "Evet",  
+    ucretli: "?", 
     site: "https://www.tubitak.gov.tr",
     bolumler: ["Fizik", "Kimya", "Biyoloji", "Moleküler Biyoloji ve Genetik", "Matematik", "Bilgisayar Mühendisliği", "Elektrik-Elektronik Mühendisliği", "Biyomedikal Mühendisliği", "Metalurji ve Malzeme Mühendisliği", "Gıda Mühendisliği"]
   },
@@ -343,7 +343,7 @@ const sirketler = [
     sehirler: ["Ankara", "Batman", "Adıyaman"],
     sektor: "Enerji",
     zorunluStaj: "Evet (Ulusal Staj Programı ile)",
-    ucretli: "Evet",
+    ucretli: "?",
     site: "https://www.tpao.gov.tr",
     bolumler: ["Jeoloji Mühendisliği", "Maden Mühendisliği", "Harita Mühendisliği", "Kimya Mühendisliği", "Makine Mühendisliği", "Enerji Sistemleri Mühendisliği"]
   },
@@ -403,7 +403,7 @@ const sirketler = [
     sehirler: ["Ankara", "İstanbul"],
     sektor: "Medya",
     zorunluStaj: "Evet",
-    ucretli: "Evet",
+    ucretli: "?",
     site: "https://www.aa.com.tr",
     stajSayfasi: "https://kariyer.aa.com.tr",
     bolumler: ["Gazetecilik", "Mütercim-Tercümanlık", "Uluslararası İlişkiler", "Siyaset Bilimi ve Kamu Yönetimi", "Grafik Tasarım", "Halkla İlişkiler ve Reklamcılık"]
@@ -444,7 +444,7 @@ const sirketler = [
     sehirler: ["Ankara"],
     sektor: "Kamu",
     zorunluStaj: "Evet",
-    ucretli: "Evet",
+    ucretli: "?",
     site: "https://www.mfa.gov.tr",
     bolumler: ["Uluslararası İlişkiler", "Siyaset Bilimi ve Kamu Yönetimi", "Hukuk", "İktisat", "Mütercim-Tercümanlık"]
   },
@@ -462,7 +462,7 @@ const sirketler = [
     sehirler: ["Ankara", "Türkiye geneli (bölge müdürlükleri)"],
     sektor: "Kamu",
     zorunluStaj: "Evet",
-    ucretli: "Evet",
+    ucretli: "?",
     site: "https://www.tkgm.gov.tr",
     bolumler: ["Harita Mühendisliği", "Jeoloji Mühendisliği", "Bilgisayar Mühendisliği", "Matematik"]
   }

@@ -523,3 +523,49 @@ header.kucuk-baslik .kullanici-alani {
   position: relative;
   z-index: 5;
 }
+.yorum-formu select {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: white;
+  font-family: inherit;
+  font-size: 15px;
+}
+/* ===== Şikâyet ===== */
+.sikayet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--soluk-yazi);
+}
+
+.sikayet select {
+  padding: 6px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sikayet button {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--soluk-yazi);
+  cursor: pointer;
+}
+
+.sikayet button:hover {
+  text-decoration: underline;
+}
+
+.sikayet .sikayet-gonder {
+  color: #dc2626;
+  font-weight: 600;
+}

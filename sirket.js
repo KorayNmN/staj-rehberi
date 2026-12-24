@@ -74,6 +74,11 @@ if (!sirket) {
       <div id="yorumFormAlani"></div>
       <div id="yorumListesi"><p class="yukleniyor">Yorumlar yükleniyor...</p></div>
     </section>
+        <section class="detay-kart">
+      <h2>💡 Bilgi öner</h2>
+      <p class="yorum-bos">Eksik veya yanlış bir bilgi mi gördün? Bize bildir, kontrol edip güncelleyelim.</p>
+      <div id="oneriAlani"></div>
+    </section>
   `;
 }
 
@@ -213,16 +218,144 @@ function yorumKartiOlustur(yorum) {
     });
     kart.appendChild(sil);
   }
+    // Yorum başkasına aitse "Şikâyet et" butonu göster
+  if (!aktifKullanici || aktifKullanici.id !== yorum.kullanici_id) {
+    kart.appendChild(sikayetAlaniOlustur(yorum));
+  }
 
   return kart;
 }
 
+// ===================== BİLGİ ÖNER =====================
+function oneriFormunuGoster() {
+  const alan = document.getElementById("oneriAlani");
+
+  if (!aktifKullanici) {
+    alan.innerHTML = `<p class="yorum-uyari">Bilgi önermek için <a href="giris.html">giriş yap</a>.</p>`;
+    return;
+  }
+
+  alan.innerHTML = `
+    <form id="oneriFormu" class="yorum-formu">
+      <select id="oneriKonusu" required>
+        <option value="">Hangi bilgi?</option>
+        <option>Zorunlu staj</option>
+        <option>Ücret</option>
+        <option>Şehir</option>
+        <option>Bölümler</option>
+        <option>Link</option>
+        <option>Diğer</option>
+      </select>
+      <textarea id="oneriMesaji" rows="3" minlength="10" maxlength="500" required
+        placeholder="Örn: 2026 yazında burada zorunlu stajımı yaptım, kabul ediyorlar."></textarea>
+      <button type="submit" class="buton">Gönder</button>
+      <p id="oneriSonuc" class="mesaj"></p>
+    </form>`;
+
+  const form = document.getElementById("oneriFormu");
+  const sonuc = document.getElementById("oneriSonuc");
+
+  form.addEventListener("submit", async function (olay) {
+    olay.preventDefault();
+    const buton = form.querySelector("button");
+    buton.disabled = true;
+
+    const { error } = await supabaseIstemci.from("oneriler").insert({
+      sirket_id: sirketId,
+      alan: document.getElementById("oneriKonusu").value,
+      mesaj: document.getElementById("oneriMesaji").value.trim()
+    });
+
+    buton.disabled = false;
+
+    if (error) {
+      sonuc.className = "mesaj hata";
+      if (error.code === "23505") {
+        sonuc.textContent = "Bu konuda zaten bir öneri gönderdin, inceliyoruz.";
+      } else if (error.code === "23514") {
+        sonuc.textContent = "Mesaj en az 10 karakter olmalı.";
+      } else {
+        sonuc.textContent = "Gönderilemedi: " + error.message;
+      }
+      return;
+    }
+
+    form.reset();
+    sonuc.className = "mesaj basarili";
+    sonuc.textContent = "Teşekkürler! Önerini kontrol edeceğiz. 🎉";
+  });
+}
+// ===================== ŞİKÂYET =====================
+const sikayetSebepleri = [
+  "Hakaret veya küfür",
+  "Yanlış bilgi",
+  "Kişisel bilgi içeriyor",
+  "Reklam veya spam",
+  "Diğer"
+];
+
+function sikayetAlaniOlustur(yorum) {
+  const alan = document.createElement("div");
+  alan.className = "sikayet";
+
+  const ac = document.createElement("button");
+  ac.className = "sikayet-ac";
+  ac.textContent = "🚩 Şikâyet et";
+  alan.appendChild(ac);
+
+  ac.addEventListener("click", function () {
+    if (!aktifKullanici) {
+      alan.innerHTML = `<span>Şikâyet etmek için <a href="giris.html">giriş yap</a>.</span>`;
+      return;
+    }
+
+    // Butonun yerine sebep listesi ve gönder/vazgeç butonları koy
+    alan.innerHTML = `
+      <select>
+        ${sikayetSebepleri.map(function (s) { return `<option>${s}</option>`; }).join("")}
+      </select>
+      <button class="sikayet-gonder">Gönder</button>
+      <button class="sikayet-ac">Vazgeç</button>`;
+
+    alan.querySelector(".sikayet-ac").addEventListener("click", function () {
+      alan.replaceWith(sikayetAlaniOlustur(yorum)); // ilk haline dön
+    });
+
+    const gonder = alan.querySelector(".sikayet-gonder");
+    gonder.addEventListener("click", async function () {
+      gonder.disabled = true;
+
+      const { error } = await supabaseIstemci.from("sikayetler").insert({
+        yorum_id: yorum.id,
+        sebep: alan.querySelector("select").value
+      });
+
+      if (!error) {
+        alan.textContent = "Şikâyetin alındı, inceleyeceğiz. Teşekkürler.";
+      } else if (error.code === "23505") {
+        alan.textContent = "Bu yorumu zaten şikâyet ettin.";
+      } else {
+        alan.textContent = "Gönderilemedi: " + error.message;
+      }
+    });
+  });
+
+  return alan;
+}
+
 // ---------- Başlat ----------
-// Giriş/çıkış durumu değişince formu ve listeyi yeniden çiz
+let sonKullaniciId; // formları gereksiz yere yeniden çizmemek için
+
 if (sirket) {
   supabaseIstemci.auth.onAuthStateChange(function (olay, oturum) {
     aktifKullanici = oturum ? oturum.user : null;
+    const yeniId = aktifKullanici ? aktifKullanici.id : null;
+
+    if (yeniId === sonKullaniciId) return; // kullanıcı değişmediyse dokunma
+    sonKullaniciId = yeniId;
+
     yorumFormunuGoster();
+    oneriFormunuGoster();
     yorumlariYukle();
   });
 }
