@@ -1,5 +1,0 @@
-let Y=[{id:1,sirket_id:"aselsan",kullanici_id:"b",takma_ad:"Ayşe",metin:"Çok öğretici bir stajdı.",puan:4,olusturma_tarihi:"2026-12-20"},{id:2,sirket_id:"aselsan",kullanici_id:"c",takma_ad:"Ali",metin:"<b>Güzel</b> bir ortam vardı",puan:5,olusturma_tarihi:"2026-12-19"},{id:3,sirket_id:"aselsan",kullanici_id:"d",takma_ad:"Can",metin:"Fena değil ortalama",puan:4,olusturma_tarihi:"2026-12-18"}];
-const supabaseIstemci={auth:{onAuthStateChange(f){setTimeout(()=>f("SIGNED_IN",{user:{id:"me",user_metadata:{takma_ad:"Deneme"}}}))},signOut(){}},
-from(t){return{select(){ if(t=="sirket_puanlari")return Promise.resolve({data:[{sirket_id:"aselsan",ortalama:4.3,sayi:3},{sirket_id:"tusas",ortalama:5,sayi:1}],error:null});return{eq(){return{order(){return Promise.resolve({data:Y.slice(),error:null})}}}}},
-insert(r){window.SON=r;Y.unshift({id:9,kullanici_id:"me",takma_ad:"Deneme",olusturma_tarihi:"2026-12-29",...r});return Promise.resolve({error:null})},
-delete(){return{eq(k,v){Y=Y.filter(y=>y.id!=v);return Promise.resolve({error:null})}}}}}};
