@@ -73,3 +73,8 @@ function slugYap(yazi) {
 function stajLinkiAl(sirket) {
   return sirket.stajSayfasi || sirket.site;
 }
+
+// Puanı Türkçe biçimde yaz: 4.2 → "4,2"
+function puanYaz(puan) {
+  return Number(puan).toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+}

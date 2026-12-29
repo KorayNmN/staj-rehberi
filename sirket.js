@@ -71,6 +71,7 @@ if (!sirket) {
 
     <section class="detay-kart">
       <h2>💬 Öğrenci yorumları</h2>
+      <p id="ortalamaPuan" class="ortalama-puan"></p>
       <div id="yorumFormAlani"></div>
       <div id="yorumListesi"><p class="yukleniyor">Yorumlar yükleniyor...</p></div>
     </section>
@@ -97,6 +98,14 @@ function yorumFormunuGoster() {
 
   alan.innerHTML = `
     <form id="yorumFormu" class="yorum-formu">
+      <fieldset class="yildizlar">
+        <legend>Puanın:</legend>
+        ${[1, 2, 3, 4, 5].map(function (sayi) {
+          return `<label class="yildiz">
+            <input type="radio" name="puan" value="${sayi}" aria-label="${sayi} yıldız" required>★
+          </label>`;
+        }).join("")}
+      </fieldset>
       <textarea id="yorumMetni" rows="4" minlength="10" maxlength="1000" required
         placeholder="Staj deneyimini paylaş: başvuru süreci, çalışma ortamı, öğrendiklerin..."></textarea>
       <div class="yorum-formu-alt">
@@ -124,7 +133,11 @@ function yorumFormunuGoster() {
 
     const { error } = await supabaseIstemci
       .from("yorumlar")
-      .insert({ sirket_id: sirketId, metin: yorumMetni.value.trim() });
+      .insert({
+        sirket_id: sirketId,
+        metin: yorumMetni.value.trim(),
+        puan: Number(form.elements.puan.value) // seçilen yıldız (1-5)
+      });
 
     buton.disabled = false;
 
@@ -148,13 +161,32 @@ function yorumFormunuGoster() {
   });
 }
 
+// ---------- Yorumların üstündeki ortalama puan ----------
+function ortalamayiGoster(yorumlar) {
+  const alan = document.getElementById("ortalamaPuan");
+
+  if (yorumlar.length === 0) {
+    alan.textContent = "";
+    return;
+  }
+
+  // Bütün puanları topla, yorum sayısına böl
+  let toplam = 0;
+  yorumlar.forEach(function (yorum) {
+    toplam += yorum.puan;
+  });
+  const ortalama = toplam / yorumlar.length;
+
+  alan.textContent = `⭐ ${puanYaz(ortalama)} / 5 (${yorumlar.length} yorum)`;
+}
+
 // ---------- Yorumları veritabanından çek ve listele ----------
 async function yorumlariYukle() {
   const liste = document.getElementById("yorumListesi");
 
   const { data, error } = await supabaseIstemci
     .from("yorumlar")
-    .select("id, kullanici_id, takma_ad, metin, olusturma_tarihi")
+    .select("id, kullanici_id, takma_ad, metin, puan, olusturma_tarihi")
     .eq("sirket_id", sirketId)                          // sadece bu şirketin yorumları
     .order("olusturma_tarihi", { ascending: false });   // en yeni en üstte
 
@@ -164,6 +196,9 @@ async function yorumlariYukle() {
     liste.innerHTML = `<p class="yorum-bos">Yorumlar yüklenemedi. 😔</p>`;
     return;
   }
+
+  ortalamayiGoster(data);
+
   if (data.length === 0) {
     liste.innerHTML = `<p class="yorum-bos">Henüz yorum yok. İlk yorumu sen yaz! ✍️</p>`;
     return;
@@ -195,11 +230,19 @@ function yorumKartiOlustur(yorum) {
   ust.appendChild(ad);
   ust.appendChild(tarih);
 
+  // Verilen puan: 4 → ★★★★☆
+  const puan = document.createElement("p");
+  puan.className = "yorum-puan";
+  puan.textContent = "★".repeat(yorum.puan) + "☆".repeat(5 - yorum.puan);
+  puan.setAttribute("role", "img");
+  puan.setAttribute("aria-label", yorum.puan + " / 5 yıldız");
+
   const metin = document.createElement("p");
   metin.className = "yorum-metni";
   metin.textContent = yorum.metin;
 
   kart.appendChild(ust);
+  kart.appendChild(puan);
   kart.appendChild(metin);
 
   // Yorum giriş yapan kişiye aitse "Sil" butonu göster

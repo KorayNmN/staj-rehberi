@@ -569,3 +569,191 @@ header.kucuk-baslik .kullanici-alani {
   color: #dc2626;
   font-weight: 600;
 }
+
+/* ===== Yorumlar ===== */
+.yorum-formu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yorum-formu textarea {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.yorum-formu textarea:focus {
+  outline: 2px solid var(--ana-renk);
+  border-color: transparent;
+}
+
+.yorum-formu-alt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.karakter-sayaci {
+  font-size: 13px;
+  color: var(--soluk-yazi);
+}
+
+.yorum-formu .buton {
+  margin-top: 0;
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.yorum-formu .buton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.yorum-formu .mesaj {
+  margin: 0;
+}
+
+#yorumListesi {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yorum {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.yorum-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.yorum-tarih {
+  font-size: 13px;
+  color: var(--soluk-yazi);
+}
+
+.yorum-metni {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-line; /* alt satıra geçilen yerler korunsun */
+  overflow-wrap: anywhere; /* çok uzun kelimeler taşmasın */
+}
+
+.yorum-sil {
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.yorum-sil:hover {
+  text-decoration: underline;
+}
+
+.yukleniyor,
+.yorum-bos,
+.yorum-uyari {
+  margin: 0;
+  color: var(--soluk-yazi);
+}
+
+/* ===== Puan ===== */
+.kart-puan {
+  margin: 0;
+  font-size: 14px;
+}
+
+.kart-puan.puansiz {
+  color: var(--soluk-yazi);
+}
+
+.ortalama-puan {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ortalama-puan:empty {
+  display: none;
+}
+
+.yorum-puan {
+  margin: 0 0 4px;
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+
+.yildizlar {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.yildizlar legend {
+  float: left; /* yazı yıldızlarla aynı satırda dursun */
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.yildiz {
+  position: relative;
+  padding: 0 3px;
+  font-size: 32px;
+  line-height: 1.2;
+  color: #cbd5e1; /* seçilmemiş yıldız: gri */
+  cursor: pointer;
+}
+
+/* Asıl seçim düğmesi görünmez, yerine yıldızı görüyoruz */
+.yildiz input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Seçilen yıldız ve ondan öncekiler sarı */
+.yildiz:has(input:checked),
+.yildiz:has(~ .yildiz input:checked) {
+  color: #f59e0b;
+}
+
+/* Fareyle gezerken önizleme */
+@media (hover: hover) {
+  .yildizlar:has(.yildiz:hover) .yildiz {
+    color: #cbd5e1;
+  }
+
+  .yildizlar .yildiz.yildiz:hover,
+  .yildizlar .yildiz.yildiz:has(~ .yildiz:hover) {
+    color: #fbbf24;
+  }
+}
+
+/* Klavyeyle gezenler için çerçeve */
+.yildiz:has(input:focus-visible) {
+  outline: 2px solid var(--ana-renk);
+  border-radius: 8px;
+}

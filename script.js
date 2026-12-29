@@ -4,9 +4,10 @@ const bolumKutusu = document.getElementById("bolumKutusu");
 const bolumOnerileri = document.getElementById("bolumOnerileri");
 const sonucSayisi = document.getElementById("sonucSayisi");
 
-let secilenBolum = ""; 
-let aktifIndex = -1;            // klavyeyle işaretlenen önerinin sırası (-1 = hiçbiri)         // şu an seçili olan bölüm ("" = hiçbiri)
+let secilenBolum = "";          // şu an seçili olan bölüm ("" = hiçbiri)
+let aktifIndex = -1;            // klavyeyle işaretlenen önerinin sırası (-1 = hiçbiri)
 let gosterilenOneriler = [];    // listede şu an görünen öneriler
+const puanlar = {};             // şirketlerin ortalama puanları (puanlar.js doldurur)
 
 
 // Bölümleri Türkçe alfabeye göre sırala
@@ -17,6 +18,15 @@ const siraliBolumler = bolumler.slice().sort(function (a, b) {
 
 
 // ---------- KARTLAR ----------
+
+// Şirketin puan satırı: "⭐ 4,2 (8 yorum)" ya da "Henüz puan yok"
+function puanSatiri(sirket) {
+  const puan = puanlar[slugYap(sirket.ad)];
+  if (!puan) {
+    return `<p class="kart-puan puansiz">☆ Henüz puan yok</p>`;
+  }
+  return `<p class="kart-puan">⭐ <strong>${puanYaz(puan.ortalama)}</strong> (${puan.sayi} yorum)</p>`;
+}
 
 function kartlariGoster(liste) {
   kartAlani.innerHTML = "";
@@ -47,11 +57,12 @@ function kartlariGoster(liste) {
           <span class="etiket" style="background-color: ${renk}">${sirket.sektor}</span>
         </div>
 
+        ${puanSatiri(sirket)}
+
         <ul class="bilgiler">
-            <li>
+          <li>
             <span class="bilgi-adi">📍 ${sehirleriAl(sirket).length > 1 ? "Şehirler" : "Şehir"}:</span>
             <span class="bilgi-degeri">${degerYaz(sehirleriAl(sirket).join(", "))}</span>
-          </li>
           </li>
           <li>
             <span class="bilgi-adi">📋 Zorunlu staj:</span>
@@ -119,7 +130,6 @@ function bolumBul(yazi) {
 }
 
 // Öneri listesini ekranda göster
-// Öneri listesini ekranda göster
 function onerileriGoster(liste) {
   gosterilenOneriler = liste;
   aktifIndex = -1;
@@ -179,18 +189,10 @@ function bolumYazildi() {
   const yazi = kucukHarf(bolumKutusu.value.trim());
   secilenBolum = "";
 
-  // Kutu boşsa: öneriyi kapat, tüm şirketleri göster
-   // Kutu boşsa: tüm bölümleri öner, tüm şirketleri göster
+  // Kutu boşsa: tüm bölümleri öner, tüm şirketleri göster
   if (yazi === "") {
-      const bulunanlar = bolumBul(yazi);
-  onerileriGoster(bulunanlar);
-
-  // Bir şey yazıldıysa ilk öneriyi işaretle
-  if (bulunanlar.length > 0) {
-    aktifYap(0);
-  }
-
-  filtrele();
+    onerileriGoster(siraliBolumler);
+    filtrele();
     return;
   }
 
